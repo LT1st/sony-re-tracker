@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="索尼 Alpha 逆向工程公开进度：A7R II / A7R III / A7R IIIA 真机可用项目、变砖风险与 2026 年 11–12 月 GitHub 新闻。"
+    />
+    <meta name="theme-color" content="#16120e" />
+    <title>索尼 Alpha 逆向进度追踪</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/app.css" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%23d4b483' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%23d4b483' stroke-width='3'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <a class="skip" href="#cameras">跳到机身进度</a>
+    <div class="wrap">
+      <header class="masthead">
+        <div class="brand-mark">RE</div>
+        <div class="copy">
+          <p class="kicker">Sony Alpha RE Tracker</p>
+          <h1>索尼 Alpha 逆向进度追踪</h1>
+          <p class="lede">
+            首页只给<strong>有公开真机证据</strong>的机身画进度条：α7R II、α7R III、α7R IIIA。
+            条是四色分段，不是「破解完成度」营销数字。下面是筛过的好用实现，以及 2026 年 11–12 月 GitHub 新闻。
+          </p>
+        </div>
+        <div class="meta">
+          数据截止<br />
+          <span id="updated">加载中</span>
+        </div>
+      </header>
+
+      <p class="disclaimer" id="disclaimer">加载声明…</p>
+
+      <nav class="toc" aria-label="本页">
+        <a href="#progress">机身进度</a>
+        <a href="#impl">具体实现</a>
+        <a href="#news">新闻 / Changelog</a>
+        <a href="https://github.com/LT1st/sony-re-tracker">GitHub 仓库</a>
+      </nav>
+
+      <section id="progress">
+        <h2>各相机进度</h2>
+        <p class="section-help">
+          每条能力只标 available（真机可用）、simulated（仅仿真）、unverified（未验证或否定性结论）、brick-risk（已知变砖）。
+          百分比分母包含未完成项和风险项，避免把 QEMU 或论文蓝图算进「已经好用」。
+        </p>
+        <div class="legend" id="legend"></div>
+        <div id="cameras"></div>
+      </section>
+
+      <section id="impl">
+        <h2>具体实现（好用短名单）</h2>
+        <p class="section-help">
+          只保留近期真正能装、能拍、或能改机内色彩的项目。优先真机验证。GPL 仓库只外链，本站不搬运源码。
+        </p>
+        <div id="projects"></div>
+      </section>
+
+      <section id="news">
+        <h2>GitHub 逆向新闻 · 2026 年 11–12 月</h2>
+        <p class="section-help">时间一律换算为 UTC+8（Asia/Shanghai）。来源是公开 commit / release / Issue，不是二手论坛转述。</p>
+        <div id="news-list"></div>
+      </section>
+
+      <footer>
+        <p>
+          静态站，数据在 <code>data/tracker.json</code>。启用 GitHub Pages 后本页即仓库首页。
+          本汇总与 <a href="https://github.com/LT1st/sony-2nd-camlab">sony-2nd-camlab</a> 分离，不把 GPL 源码拷进任何仓库。
+        </p>
+      </footer>
+    </div>
+    <script src="assets/app.js"></script>
+  </body>
+</html>

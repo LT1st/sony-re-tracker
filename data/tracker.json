@@ -1,0 +1,476 @@
+{
+  "title": "索尼 Alpha 逆向进度追踪",
+  "subtitle": "只收录近期真机可用、可核对的项目。进度条按 available / simulated / unverified / brick-risk 记账，不把仿真或论文当成已破解。",
+  "updatedAt": "2026-12-10T11:45:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "timezoneLabel": "UTC+8",
+  "source": "docs/sony-github-reverse-engineering-update.md（调研截止 2026-12-10 11:45 UTC+8）",
+  "disclaimer": "本站是公开 GitHub 仓库与 Issue 的新闻汇总，不含固件、不含 GPL 源码拷贝、不提供刷机步骤。机内改动有变砖风险，尤其是 A7R II 使用 XML 启动图标的 PMCA 应用。救砖仓库只作为安全条目，不当作功能。",
+  "legend": [
+    {
+      "id": "available",
+      "label": "available 真机可用",
+      "hint": "公开仓库写明目标机身与固件，并有真机验证记录。"
+    },
+    {
+      "id": "simulated",
+      "label": "simulated 仅仿真",
+      "hint": "QEMU / 仿真器可跑固件或菜单，不等于装进相机。"
+    },
+    {
+      "id": "unverified",
+      "label": "unverified 未验证",
+      "hint": "有逆向结论或蓝图，缺该机身的端到端真机交付，或结论是否定的。"
+    },
+    {
+      "id": "brick-risk",
+      "label": "brick-risk 变砖风险",
+      "hint": "已有公开事故与复现条件。进度条把它算作风险，不算功能。"
+    }
+  ],
+  "cameras": [
+    {
+      "id": "a7r2",
+      "name": "α7R II",
+      "code": "ILCE-7RM2",
+      "aka": ["A7R2", "A7R II"],
+      "firmware": "FW 4.01",
+      "soc": "CXD90014 Musashi",
+      "os": "Android 4.1.2 / API 16 · PlayMemories (PMCA)",
+      "evidence": true,
+      "summary": "PMCA 应用路线最成熟：42MP 机内 3D LUT、硬件 Picture Profile、原生矩阵表都有真机记录。同时存在 XML 启动图标导致的热启动循环，必须单独标成变砖风险。",
+      "tracks": [
+        {
+          "id": "lut",
+          "label": "机内全尺寸 3D LUT 直出",
+          "status": "available",
+          "note": "sony-lut-camera、A7R2-Film-Camera 在 FW 4.01 处理 7952×5304，并处理 VYUY 色度顺序。"
+        },
+        {
+          "id": "hw-pp",
+          "label": "硬件 ISP Picture Profile",
+          "status": "available",
+          "note": "recipe-lab v1.17.0 的 jni/rlisp 在 A7R II FW 4.01 真机写入 S-Log2/3、HLG、Cine1–4。"
+        },
+        {
+          "id": "native-matrix",
+          "label": "Backup 原生创意风格矩阵",
+          "status": "available",
+          "note": "a7r2-native-looks 定位属性 0x00030001（17 槽 3×3）。无需打开机内 App。"
+        },
+        {
+          "id": "film-os",
+          "label": "胶卷模式 / 机内冲洗",
+          "status": "available",
+          "note": "film-drawer 在 A7R II 上开发并实测；含 Film Mode 与专属白平衡。"
+        },
+        {
+          "id": "alt-app",
+          "label": "开源替代相机 App",
+          "status": "available",
+          "note": "OM-Kamera 覆盖多款 PMCA 机身。功能面全，但不是 A7R II 专用移植，42MP/OSD 边界需自行核对。"
+        },
+        {
+          "id": "qemu",
+          "label": "全系统 QEMU 仿真",
+          "status": "unverified",
+          "note": "近期 QEMU 工作集中在 A7R III / IIIA。A7R II 没有对等的公开全系统仿真交付。"
+        },
+        {
+          "id": "xml-bootloop",
+          "label": "XML 启动图标热启动循环",
+          "status": "brick-risk",
+          "note": "PMCA-RE #760：ScalarALauncher 把 GradientDrawable 强转 BitmapDrawable，约每 6.34 秒重启，USB 几乎不可用。"
+        }
+      ]
+    },
+    {
+      "id": "a7r3",
+      "name": "α7R III",
+      "code": "ILCE-7RM3",
+      "aka": ["A7R3", "A7R III"],
+      "firmware": "FW 3.10",
+      "soc": "CXD90045 Astra",
+      "os": "Linux 3.0.27 SMP + liro.ko · 无 Android / 无 PMCA",
+      "evidence": true,
+      "summary": "纯 RAM 第 7 大类菜单、4 管线硬件 LUT、OTG 注入均有真机记录，断电可回原厂。4K 10-bit 4:2:2 与 2.6K cRAW 不能当成已交付功能。",
+      "tracks": [
+        {
+          "id": "ram-menu",
+          "label": "纯 RAM 第 7 大类拓展菜单",
+          "status": "available",
+          "note": "a7r3-ram-extension-menu 在 FW 3.10 真机注入 /tmp_bt，不写 Flash。"
+        },
+        {
+          "id": "fl4-lut",
+          "label": "BIONZ X 4 管线硬件 LUT",
+          "status": "available",
+          "note": "a7r3_fl4.ko + .zplook / ZVLOOK01；实时取景 / EVF / JPEG 同时生效。"
+        },
+        {
+          "id": "otg",
+          "label": "手机 OTG 一键注入",
+          "status": "available",
+          "note": "YN-error/a7r3-toolkit，免电脑、免 root。"
+        },
+        {
+          "id": "touch",
+          "label": "全菜单 / Fn 触控与 UI 加速",
+          "status": "available",
+          "note": "含相册双指缩放、UI 60fps。随拓展菜单仓库交付。"
+        },
+        {
+          "id": "wifi5",
+          "label": "5 GHz Wi-Fi 热点",
+          "status": "available",
+          "note": "ram-extension-menu 相关 PR 解锁 BCM4339 区域限制，属该仓库能力而非独立产品。"
+        },
+        {
+          "id": "qemu",
+          "label": "QEMU 跑原厂固件",
+          "status": "simulated",
+          "note": "silverrrr/a7r3-qemu 可在宿主机跑 im.elf。这是仿真，不是机内功能。"
+        },
+        {
+          "id": "uhd10",
+          "label": "4K 10-bit 4:2:2 录像",
+          "status": "unverified",
+          "note": "sony-a7r3-4k10bit 否定性结论：编码器能出 High 4:2:2@L5.1，但 4K 色度行步长仍是 4:2:0，画面会条带分裂。"
+        },
+        {
+          "id": "craw",
+          "label": "2.6K 12-bit cRAW 直录",
+          "status": "unverified",
+          "note": "Sony-A7R3-RAW-Video 给出纯内存架构蓝图与转换工具，不是已封装的一键功能。"
+        }
+      ]
+    },
+    {
+      "id": "a7r3a",
+      "name": "α7R IIIA",
+      "code": "ILCE-7RM3A",
+      "aka": ["A7R3A", "A7R IIIA"],
+      "firmware": "FW 1.00",
+      "soc": "CXD90045 Astra",
+      "os": "Linux 3.0.27 SMP + liro.ko · 无 Android / 无 PMCA",
+      "evidence": true,
+      "summary": "有独立真机移植（A7R3A-expanded-menu V1.70），菜单与 4 管线 LUT 可用。生态比 A7R III 薄，不能把 III 的仓库直接算到 IIIA 上。",
+      "tracks": [
+        {
+          "id": "ram-menu",
+          "label": "纯 RAM 第 7 大类拓展菜单",
+          "status": "available",
+          "note": "A7R3A-expanded-menu V1.70，修正 ioctl GOT 与 libdl 偏移，FW 1.00 真机验证。"
+        },
+        {
+          "id": "fl4-lut",
+          "label": "A7R3A 专用 4 管线 LUT",
+          "status": "available",
+          "note": "a7r3_fl4_r3a.ko；长按 Fn 1/4 屏浮窗，强度 10%–200%。"
+        },
+        {
+          "id": "otg",
+          "label": "手机 OTG 一键注入",
+          "status": "unverified",
+          "note": "公开的 a7r3-toolkit 面向 A7R III。未把 IIIA 列为已验证目标。"
+        },
+        {
+          "id": "qemu",
+          "label": "QEMU 跑 IIIA 固件",
+          "status": "simulated",
+          "note": "AlphaPrism-dev/prism-research 的 qemu-a7rm3a 可拉起 AV-CAM 实时取景 DMA。"
+        },
+        {
+          "id": "uhd10",
+          "label": "4K 10-bit / cRAW",
+          "status": "unverified",
+          "note": "视频管线终审对象是 ILCE-7RM3 FW 3.10，不自动继承到 IIIA。"
+        }
+      ]
+    }
+  ],
+  "otherBodiesNote": "其他 Alpha 机身没有单独进度条。OM-Kamera 宣称覆盖约 28 款 PMCA 机身，本站不据此给未点名机型打可用率。A7 / A7R / A6000 等仅在对应仓库自己的兼容列表里查看。",
+  "projects": [
+    {
+      "id": "sony-lut-camera",
+      "name": "sony-lut-camera",
+      "repo": "EnglandLobster/sony-lut-camera",
+      "url": "https://github.com/EnglandLobster/sony-lut-camera",
+      "license": "GPL-3.0",
+      "stars": 53,
+      "date": "2026-12-09 16:17 UTC+8",
+      "bodies": ["a7r2"],
+      "tier": "useful",
+      "verification": "A7R II FW 4.01 真机通过",
+      "works": "机内全尺寸 .cube 3D LUT 照片直出、自定义白平衡、P/A/S/M、原片/成片双存、诊断包。突破 Dalvik 24 MiB 堆，mmap 42MP OptimizedImage，并修复 A7R II 的 VYUY 色度反转。",
+      "risk": "PMCA 安装。启动图标必须是 PNG 位图，禁止 XML shape/vector，否则会触发 A7R II 热启动循环。"
+    },
+    {
+      "id": "a7r2-film-camera",
+      "name": "A7R2-Film-Camera",
+      "repo": "Yonitska/A7R2-Film-Camera",
+      "url": "https://github.com/Yonitska/A7R2-Film-Camera",
+      "license": "GPL-3.0",
+      "stars": 13,
+      "date": "2026-12-03 22:08 UTC+8",
+      "bodies": ["a7r2"],
+      "tier": "useful",
+      "verification": "专为 A7R II FW 4.01 移植",
+      "works": "42MP 完整 3D LUT、77 款 Recipe Lab 配方、4K XAVC S、C3 实时胶片架、手机 Wi-Fi 同步，并集成 OpenMemories-Tweak。针对 OSD 图层被 RGB 矩阵染色提供 originalPreviewOnly 策略。",
+      "risk": "GPL-3.0。同样遵守 PNG 启动图标红线。本追踪站不复制其源码。"
+    },
+    {
+      "id": "recipe-lab",
+      "name": "recipe-lab-sony-pmca v1.17.0",
+      "repo": "voxivoid/recipe-lab-sony-pmca",
+      "url": "https://github.com/voxivoid/recipe-lab-sony-pmca",
+      "license": "GPL-3.0 + 附加条款",
+      "stars": 1505,
+      "date": "2026-12-03 07:53 UTC+8",
+      "bodies": ["a7r2"],
+      "tier": "useful",
+      "verification": "A7R II FW 4.01 真机验证硬件 PP",
+      "works": "新增 jni/rlisp：经 /dev/mem 写 ISP Gamma/Matrix（S-Log2/3、HLG、Cine1–4），零快门延迟。另有 Wi-Fi 传手机（含 RAW/MP4/AVCHD）与二维码配方。",
+      "risk": "GPL-3.0 及附加署名条款。硬件寄存器写入依赖 FW 4.01 偏移，换固件即失效。安装时仍受 XML 图标变砖约束。"
+    },
+    {
+      "id": "film-drawer",
+      "name": "film-drawer",
+      "repo": "almostdarkstudio/film-drawer",
+      "url": "https://github.com/almostdarkstudio/film-drawer",
+      "license": "MIT",
+      "stars": 2,
+      "date": "2026-12-08 00:23 UTC+8",
+      "bodies": ["a7r2"],
+      "tier": "useful",
+      "verification": "在 A7R II 上开发并实测",
+      "works": "41 款胶片风格后台转换、分层颗粒与 CineStill 800T 辉光、A7R II 专属胶片固有白平衡、24/36 张不可回看 Film Mode、1.2× 旁轴框线、C1 浏览器传图。",
+      "risk": "PMCA 应用，遵守 PNG 图标红线。星标低但有明确真机开发记录。"
+    },
+    {
+      "id": "a7r2-native-looks",
+      "name": "a7r2-native-looks",
+      "repo": "Hank0503oUo/a7r2-native-looks",
+      "url": "https://github.com/Hank0503oUo/a7r2-native-looks",
+      "license": "MIT",
+      "stars": 2,
+      "date": "2026-11-02 00:08 UTC+8",
+      "bodies": ["a7r2"],
+      "tier": "useful",
+      "verification": "A7R II FW 4.01 验证 Backup 矩阵表",
+      "works": "把富士/徕卡色彩写入原生创意风格与 PP（属性 0x00030001，1536 字节 / 17 组 3×3）。改完后 P/A/S/M、录像与 PC 遥控直接生效，不必开 App。",
+      "risk": "写 Backup.bin。备份错误会污染原生色彩，不属于 XML 图标那类循环重启，但仍要先备份。"
+    },
+    {
+      "id": "om-kamera",
+      "name": "OM-Kamera",
+      "repo": "rony-x2/OM-Kamera",
+      "url": "https://github.com/rony-x2/OM-Kamera",
+      "license": "MIT",
+      "stars": 6,
+      "date": "2026-11-24 08:48 UTC+8",
+      "bodies": ["a7r2"],
+      "tier": "useful",
+      "verification": "面向 A7 II / A7R II 等约 28 款 PMCA 机身；非 A7R II 专用",
+      "works": "完整开源替代相机软件：新式菜单、斑马/峰值/放大对焦、Holy Grail 延时、多张 ARW 堆栈导出 DNG/TIFF/HEIC/AVIF、纯 Java SMB 3.1.1、浏览器遥控、AI 助手 MCP。",
+      "risk": "通用机身代码，不保证 42MP VYUY、OSD 染色、Dalvik 堆限制都按 A7R II 修过。当作强工具，不当作专用胶片机移植。安装同样禁止 XML 启动图标。"
+    },
+    {
+      "id": "a7r3-ram-menu",
+      "name": "a7r3-ram-extension-menu",
+      "repo": "Kevin2651486613/a7r3-ram-extension-menu",
+      "url": "https://github.com/Kevin2651486613/a7r3-ram-extension-menu",
+      "license": "GPL-3.0",
+      "stars": 83,
+      "date": "2026-12-09 23:22 UTC+8",
+      "bodies": ["a7r3"],
+      "tier": "useful",
+      "verification": "ILCE-7RM3 FW 3.10 真机验证",
+      "works": "纯 RAM 注入原生第 7 大类菜单：4 管线硬件 LUT、触控、B 门 14-bit RAW、M 档 >30s、STAPLE 追焦、UI 60fps、LCD VPH 校色、包围对焦、5 GHz Wi-Fi。关机或 quit 即回原厂。",
+      "risk": "USB SENSER 服务模式。不写 Flash，但操作错误仍可能造成当次会话异常。需要开启蓝牙以挂载 /tmp_bt。"
+    },
+    {
+      "id": "a7r3a-menu",
+      "name": "A7R3A-expanded-menu",
+      "repo": "1219864497a-tech/A7R3A-expanded-menu",
+      "url": "https://github.com/1219864497a-tech/A7R3A-expanded-menu",
+      "license": "MIT（代码）+ GPL-3.0（随包 LUT/浮窗）",
+      "stars": 8,
+      "date": "2026-12-09 20:53 UTC+8",
+      "bodies": ["a7r3a"],
+      "tier": "useful",
+      "verification": "ILCE-7RM3A FW 1.00 真机验证",
+      "works": "III 拓展菜单的 IIIA 移植：专用 a7r3_fl4_r3a.ko、长按 Fn LUT 浮窗、B 门 14-bit RAW、UI 60fps、菜单触控与双指缩放。",
+      "risk": "混合许可：LUT 模块是 GPL-3.0。不要把 A7R III 的 .so 直接打到 IIIA 上。"
+    },
+    {
+      "id": "a7r3-toolkit",
+      "name": "a7r3-toolkit",
+      "repo": "YN-error/a7r3-toolkit",
+      "url": "https://github.com/YN-error/a7r3-toolkit",
+      "license": "GPL-3.0",
+      "stars": 2,
+      "date": "2026-12-05 04:15 UTC+8",
+      "bodies": ["a7r3"],
+      "tier": "useful",
+      "verification": "Android 手机 OTG 注入器（A7R3Probe / CinePivot）",
+      "works": "无需电脑与 Termux，OTG 把第 7 大类菜单和 LUT 包注入 A7R III 内存。",
+      "risk": "星标低、仓库新。面向 A7R III，不把 IIIA 算进已验证。"
+    }
+  ],
+  "safety": [
+    {
+      "id": "swd-recovery",
+      "name": "sony-cxd90014-swd-recovery",
+      "repo": "PrintStructor/sony-cxd90014-swd-recovery",
+      "url": "https://github.com/PrintStructor/sony-cxd90014-swd-recovery",
+      "license": "见仓库",
+      "date": "2026-11-28 00:08 UTC+8",
+      "bodies": ["a7r2"],
+      "tier": "safety",
+      "verification": "A7R II FW 4.01 无限重启实机诊断",
+      "works": "不是功能。配合 PMCA-RE Issue #760：用主板 CL1100/CL1101 免焊 SWD 读 klog/alog，在 Loader3 0xc01f15a2 强进 Updater，再删问题 APK。",
+      "risk": "需要打开机身、接 SWD 探针。这是救砖路径，不是日常安装步骤。日常预防：APK 启动图标只用 PNG。"
+    }
+  ],
+  "toolchain": [
+    {
+      "name": "pmca-re-reloaded",
+      "repo": "masterflai/pmca-re-reloaded",
+      "url": "https://github.com/masterflai/pmca-re-reloaded",
+      "license": "MIT",
+      "date": "2026-12-08 23:14 UTC+8",
+      "note": "Rust + Tauri v2 重写的跨平台 PMCA 工具（v1.19.0）。用来装 App / 管 Backup，本身不是胶片功能。"
+    }
+  ],
+  "news": [
+    {
+      "date": "2026-12-10 01:49 UTC+8",
+      "title": "A7R IIIA QEMU 拉起 AV-CAM 实时取景",
+      "url": "https://github.com/AlphaPrism-dev/prism-research",
+      "body": "α7R IIIA",
+      "status": "simulated",
+      "text": "AlphaPrism-dev/prism-research 更新 qemu-a7rm3a：注入电源微控制器帧，绕过 liro-kliro_66 断言，成功拉起 AV-CAM [AIF-LV] DMA。仿真，不是机内功能。"
+    },
+    {
+      "date": "2026-12-09 23:22 UTC+8",
+      "title": "A7R III 拓展菜单继续迭代（★83）",
+      "url": "https://github.com/Kevin2651486613/a7r3-ram-extension-menu",
+      "body": "α7R III",
+      "status": "available",
+      "text": "a7r3-ram-extension-menu 最新提交 2deb2b4。纯 RAM 第 7 类菜单 + 4 管线 LUT 仍是 III 上最完整的真机实现。"
+    },
+    {
+      "date": "2026-12-09 21:55 UTC+8",
+      "title": "PMCA-RE #756：隐藏 NTSC/PAL 菜单属性",
+      "url": "https://github.com/ma1co/Sony-PMCA-RE/issues/756",
+      "body": "跨机身",
+      "status": "available",
+      "text": "Backup 属性 0x02cf0004 控制 NTSC/PAL Selector 是否出现。属设置开关，不是新的拍摄功能。"
+    },
+    {
+      "date": "2026-12-09 20:53 UTC+8",
+      "title": "A7R IIIA 拓展菜单 V1.70",
+      "url": "https://github.com/1219864497a-tech/A7R3A-expanded-menu",
+      "body": "α7R IIIA",
+      "status": "available",
+      "text": "独立修正 GOT/libdl 后的 IIIA 真机移植，带专用 fl4 模块。不要混用 III 的二进制。"
+    },
+    {
+      "date": "2026-12-09 16:17 UTC+8",
+      "title": "sony-lut-camera 继续跟进 42MP LUT",
+      "url": "https://github.com/EnglandLobster/sony-lut-camera",
+      "body": "α7R II",
+      "status": "available",
+      "text": "最新提交 baf7a704。A7R II FW 4.01 全尺寸 .cube 直出仍是 II 上最硬的成像向交付。"
+    },
+    {
+      "date": "2026-12-09 11:48 UTC+8",
+      "title": "日版 A7R III 简体中文 UI 实测",
+      "url": "https://github.com/AwHsR15/a7r3-jp-chinese-ui",
+      "body": "α7R III 日版",
+      "status": "available",
+      "text": "根因在 PMCA-RE #441/#769：日版缺 /tmp/images 中文字体。这是区域机修复，未列入「好用拍摄项目」短名单。"
+    },
+    {
+      "date": "2026-12-09 00:42 UTC+8",
+      "title": "A7R III 4K 10-bit 4:2:2：编码器可以，画面不行",
+      "url": "https://github.com/Vithastudios/sony-a7r3-4k10bit",
+      "body": "α7R III",
+      "status": "unverified",
+      "text": "真机录出 High 4:2:2@L5.1 / yuv422p10le，但 4K 前端行步长仍按 4:2:0，开启 4:2:2 会水平条带。否定性结论，不进好用列表。附带解除 29m50s 录像上限的实测。"
+    },
+    {
+      "date": "2026-12-08 23:14 UTC+8",
+      "title": "pmca-re-reloaded v1.19.0",
+      "url": "https://github.com/masterflai/pmca-re-reloaded",
+      "body": "工具链",
+      "status": "available",
+      "text": "Rust/Tauri 重写的 PMCA 图形工具，替代年久的 pmca-gui。用于安装，不是胶片功能。"
+    },
+    {
+      "date": "2026-12-08 00:23 UTC+8",
+      "title": "film-drawer v1.04 胶卷模式",
+      "url": "https://github.com/almostdarkstudio/film-drawer",
+      "body": "α7R II",
+      "status": "available",
+      "text": "A7R II 实测的胶卷仪式感实现：不可回看、整卷再冲洗、机身专属白平衡。"
+    },
+    {
+      "date": "2026-12-05 04:15 UTC+8",
+      "title": "A7R III 手机 OTG 注入器",
+      "url": "https://github.com/YN-error/a7r3-toolkit",
+      "body": "α7R III",
+      "status": "available",
+      "text": "免电脑把拓展菜单打进内存。新仓库，真机路径清晰，星标少。"
+    },
+    {
+      "date": "2026-12-03 07:53 UTC+8",
+      "title": "recipe-lab v1.17.0 硬件 Picture Profile",
+      "url": "https://github.com/voxivoid/recipe-lab-sony-pmca",
+      "body": "α7R II",
+      "status": "available",
+      "text": "jni/rlisp 在 A7R II FW 4.01 真机通过。这是 II 上和 LUT 直出并列的硬件级能力。"
+    },
+    {
+      "date": "2026-12-03 22:08 UTC+8",
+      "title": "A7R2-Film-Camera a7r2.86",
+      "url": "https://github.com/Yonitska/A7R2-Film-Camera",
+      "body": "α7R II",
+      "status": "available",
+      "text": "sony-lut-camera 的 A7R II 深度移植，带配方架与 Tweak。"
+    },
+    {
+      "date": "2026-11-28 00:08 UTC+8",
+      "title": "CXD90014 SWD 救砖方法公开",
+      "url": "https://github.com/PrintStructor/sony-cxd90014-swd-recovery",
+      "body": "α7R II",
+      "status": "brick-risk",
+      "text": "对应 PMCA-RE #760（2026-11-15 起）。XML 启动图标 → ScalarALauncher ClassCastException → 黑屏循环。救砖不是功能。"
+    },
+    {
+      "date": "2026-11-26 00:26 UTC+8",
+      "title": "2.6K 12-bit cRAW 纯内存蓝图",
+      "url": "https://github.com/3376135811-prog/Sony-A7R3-RAW-Video",
+      "body": "α7R III",
+      "status": "unverified",
+      "text": "芯片级视频管线终审 + CamAif Port 5 方案。有研究价值，没有「好用的一键仓库」地位。"
+    },
+    {
+      "date": "2026-11-24 08:48 UTC+8",
+      "title": "OM-Kamera v0.18.4",
+      "url": "https://github.com/rony-x2/OM-Kamera",
+      "body": "α7R II 等 PMCA",
+      "status": "available",
+      "text": "开源替代相机 App。列入好用短名单，但带「非专用移植」保留意见。"
+    },
+    {
+      "date": "2026-11-24 00:09 UTC+8",
+      "title": "a7r3-qemu 跑原厂 im.elf",
+      "url": "https://github.com/silverrrr/a7r3-qemu",
+      "body": "α7R III",
+      "status": "simulated",
+      "text": "自定义 cxd90045 机器模型。仿真进度，不算相机破解完成度。"
+    }
+  ]
+}
