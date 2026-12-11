@@ -1,6 +1,6 @@
 {
   "title": "索尼 Alpha 逆向进度追踪",
-  "subtitle": "只收录近期真机可用、可核对的项目。进度条按 available / simulated / unverified / brick-risk 记账，不把仿真或论文当成已破解。",
+  "subtitle": "列出索尼 Alpha 与相关 PMCA 机身。进度条只给有公开真机能力账本的机身；其余只给平台说明和关联仓库，不把仿真或论文当成已破解。",
   "updatedAt": "2026-12-10T11:45:00+08:00",
   "timezone": "Asia/Shanghai",
   "timezoneLabel": "UTC+8",
@@ -33,7 +33,10 @@
       "id": "a7r2",
       "name": "α7R II",
       "code": "ILCE-7RM2",
-      "aka": ["A7R2", "A7R II"],
+      "aka": [
+        "A7R2",
+        "A7R II"
+      ],
       "firmware": "FW 4.01",
       "soc": "CXD90014 Musashi",
       "os": "Android 4.1.2 / API 16 · PlayMemories (PMCA)",
@@ -82,13 +85,18 @@
           "status": "brick-risk",
           "note": "PMCA-RE #760：ScalarALauncher 把 GradientDrawable 强转 BitmapDrawable，约每 6.34 秒重启，USB 几乎不可用。"
         }
-      ]
+      ],
+      "family": "pmca-ilc",
+      "omkamera": "should-work"
     },
     {
       "id": "a7r3",
       "name": "α7R III",
       "code": "ILCE-7RM3",
-      "aka": ["A7R3", "A7R III"],
+      "aka": [
+        "A7R3",
+        "A7R III"
+      ],
       "firmware": "FW 3.10",
       "soc": "CXD90045 Astra",
       "os": "Linux 3.0.27 SMP + liro.ko · 无 Android / 无 PMCA",
@@ -143,13 +151,18 @@
           "status": "unverified",
           "note": "Sony-A7R3-RAW-Video 给出纯内存架构蓝图与转换工具，不是已封装的一键功能。"
         }
-      ]
+      ],
+      "family": "post-pmca",
+      "omkamera": null
     },
     {
       "id": "a7r3a",
       "name": "α7R IIIA",
       "code": "ILCE-7RM3A",
-      "aka": ["A7R3A", "A7R IIIA"],
+      "aka": [
+        "A7R3A",
+        "A7R IIIA"
+      ],
       "firmware": "FW 1.00",
       "soc": "CXD90045 Astra",
       "os": "Linux 3.0.27 SMP + liro.ko · 无 Android / 无 PMCA",
@@ -186,10 +199,974 @@
           "status": "unverified",
           "note": "视频管线终审对象是 ILCE-7RM3 FW 3.10，不自动继承到 IIIA。"
         }
+      ],
+      "family": "post-pmca",
+      "omkamera": null
+    },
+    {
+      "id": "a7",
+      "name": "α7",
+      "code": "ILCE-7",
+      "aka": [
+        "A7",
+        "A7M1"
+      ],
+      "firmware": "未单独建账",
+      "soc": "BIONZ X 世代 · PMCA",
+      "os": "PlayMemories (PMCA) · Android",
+      "evidence": false,
+      "family": "pmca-ilc",
+      "omkamera": "should-work",
+      "summary": "初代全画幅 Alpha。OM-Kamera 列入可换镜头 should work。",
+      "noBarReason": "没有该机身独立的公开真机能力账本，不画进度条。不把 QEMU、论文或「应能跑」算成已经好用。",
+      "tracks": [],
+      "related": [
+        {
+          "name": "OM-Kamera",
+          "repo": "rony-x2/OM-Kamera",
+          "url": "https://github.com/rony-x2/OM-Kamera",
+          "status": "unverified",
+          "fact": "OM-Kamera README 把它列入 PlayMemories 28 款「should work」，作者未列为 tested。本站不据此画 available 条。"
+        }
       ]
+    },
+    {
+      "id": "a7r",
+      "name": "α7R",
+      "code": "ILCE-7R",
+      "aka": [
+        "A7R"
+      ],
+      "firmware": "未单独建账",
+      "soc": "BIONZ X 世代 · PMCA",
+      "os": "PlayMemories (PMCA) · Android",
+      "evidence": false,
+      "family": "pmca-ilc",
+      "omkamera": "should-work",
+      "summary": "初代高像素全画幅。OM-Kamera 列入 should work。",
+      "noBarReason": "没有该机身独立的公开真机能力账本，不画进度条。不把 QEMU、论文或「应能跑」算成已经好用。",
+      "tracks": [],
+      "related": [
+        {
+          "name": "OM-Kamera",
+          "repo": "rony-x2/OM-Kamera",
+          "url": "https://github.com/rony-x2/OM-Kamera",
+          "status": "unverified",
+          "fact": "OM-Kamera README 把它列入 PlayMemories 28 款「should work」，作者未列为 tested。本站不据此画 available 条。"
+        }
+      ]
+    },
+    {
+      "id": "a7s",
+      "name": "α7S",
+      "code": "ILCE-7S",
+      "aka": [
+        "A7S"
+      ],
+      "firmware": "未单独建账",
+      "soc": "BIONZ X 世代 · PMCA",
+      "os": "PlayMemories (PMCA) · Android",
+      "evidence": false,
+      "family": "pmca-ilc",
+      "omkamera": "should-work",
+      "summary": "初代高感全画幅。OM-Kamera 列入 should work。",
+      "noBarReason": "没有该机身独立的公开真机能力账本，不画进度条。不把 QEMU、论文或「应能跑」算成已经好用。",
+      "tracks": [],
+      "related": [
+        {
+          "name": "OM-Kamera",
+          "repo": "rony-x2/OM-Kamera",
+          "url": "https://github.com/rony-x2/OM-Kamera",
+          "status": "unverified",
+          "fact": "OM-Kamera README 把它列入 PlayMemories 28 款「should work」，作者未列为 tested。本站不据此画 available 条。"
+        }
+      ]
+    },
+    {
+      "id": "a7ii",
+      "name": "α7 II",
+      "code": "ILCE-7M2",
+      "aka": [
+        "A7II",
+        "A7 II"
+      ],
+      "firmware": "OM-Kamera 作者实测 FW 4.01",
+      "soc": "BIONZ X 世代 · PMCA",
+      "os": "PlayMemories (PMCA) · Android",
+      "evidence": false,
+      "family": "pmca-ilc",
+      "omkamera": "tested",
+      "summary": "OM-Kamera 作者在 FW 4.01 上 tested。仍无本站按能力记账的真机短名单，故无条。",
+      "noBarReason": "没有该机身独立的公开真机能力账本，不画进度条。不把 QEMU、论文或「应能跑」算成已经好用。",
+      "tracks": [],
+      "related": [
+        {
+          "name": "OM-Kamera",
+          "repo": "rony-x2/OM-Kamera",
+          "url": "https://github.com/rony-x2/OM-Kamera",
+          "status": "unverified",
+          "fact": "OM-Kamera README 写明作者在该机身 tested。这是应用能跑的作者自述，不是本站成像短名单，不画 available 条。"
+        }
+      ]
+    },
+    {
+      "id": "a7s2",
+      "name": "α7S II",
+      "code": "ILCE-7SM2",
+      "aka": [
+        "A7S2",
+        "A7S II"
+      ],
+      "firmware": "未单独建账",
+      "soc": "BIONZ X 世代 · PMCA",
+      "os": "PlayMemories (PMCA) · Android",
+      "evidence": false,
+      "family": "pmca-ilc",
+      "omkamera": "should-work",
+      "summary": "OM-Kamera 列入 should work。无独立真机能力账本。",
+      "noBarReason": "没有该机身独立的公开真机能力账本，不画进度条。不把 QEMU、论文或「应能跑」算成已经好用。",
+      "tracks": [],
+      "related": [
+        {
+          "name": "OM-Kamera",
+          "repo": "rony-x2/OM-Kamera",
+          "url": "https://github.com/rony-x2/OM-Kamera",
+          "status": "unverified",
+          "fact": "OM-Kamera README 把它列入 PlayMemories 28 款「should work」，作者未列为 tested。本站不据此画 available 条。"
+        }
+      ]
+    },
+    {
+      "id": "a5000",
+      "name": "α5000",
+      "code": "ILCE-5000",
+      "aka": [
+        "A5000"
+      ],
+      "firmware": "未单独建账",
+      "soc": "PMCA；Loader3 与 A7R II 不同（PMCA-RE #760）",
+      "os": "PlayMemories (PMCA) · Android",
+      "evidence": false,
+      "family": "pmca-ilc",
+      "omkamera": "should-work",
+      "summary": "OM-Kamera 列入 should work。#760 记载其 Loader3 与 A7R II 仅约 3% 相同，不能套用 A7R II 救砖地址。",
+      "noBarReason": "没有该机身独立的公开真机能力账本，不画进度条。不把 QEMU、论文或「应能跑」算成已经好用。",
+      "tracks": [],
+      "related": [
+        {
+          "name": "OM-Kamera",
+          "repo": "rony-x2/OM-Kamera",
+          "url": "https://github.com/rony-x2/OM-Kamera",
+          "status": "unverified",
+          "fact": "OM-Kamera README 把它列入 PlayMemories 28 款「should work」，作者未列为 tested。本站不据此画 available 条。"
+        },
+        {
+          "name": "Sony-PMCA-RE #760",
+          "repo": "ma1co/Sony-PMCA-RE",
+          "url": "https://github.com/ma1co/Sony-PMCA-RE/issues/760",
+          "status": "unverified",
+          "fact": "对比 A5000/A6000 与 A7R II 的 Loader3；不是该机身的功能交付。"
+        }
+      ]
+    },
+    {
+      "id": "a5100",
+      "name": "α5100",
+      "code": "ILCE-5100",
+      "aka": [
+        "A5100"
+      ],
+      "firmware": "未单独建账",
+      "soc": "BIONZ X 世代 · PMCA",
+      "os": "PlayMemories (PMCA) · Android",
+      "evidence": false,
+      "family": "pmca-ilc",
+      "omkamera": "should-work",
+      "summary": "OM-Kamera 列入 should work。无独立真机能力账本。",
+      "noBarReason": "没有该机身独立的公开真机能力账本，不画进度条。不把 QEMU、论文或「应能跑」算成已经好用。",
+      "tracks": [],
+      "related": [
+        {
+          "name": "OM-Kamera",
+          "repo": "rony-x2/OM-Kamera",
+          "url": "https://github.com/rony-x2/OM-Kamera",
+          "status": "unverified",
+          "fact": "OM-Kamera README 把它列入 PlayMemories 28 款「should work」，作者未列为 tested。本站不据此画 available 条。"
+        }
+      ]
+    },
+    {
+      "id": "a6000",
+      "name": "α6000",
+      "code": "ILCE-6000",
+      "aka": [
+        "A6000"
+      ],
+      "firmware": "OM-Kamera 作者实测 FW 3.21",
+      "soc": "PMCA；Loader3 与 A7R II 不同（PMCA-RE #760）",
+      "os": "PlayMemories (PMCA) · Android",
+      "evidence": false,
+      "family": "pmca-ilc",
+      "omkamera": "tested",
+      "summary": "OM-Kamera 作者在 FW 3.21 上 tested。#760 记载 Loader3 不能套用 A7R II 地址。无本站成像短名单。",
+      "noBarReason": "没有该机身独立的公开真机能力账本，不画进度条。不把 QEMU、论文或「应能跑」算成已经好用。",
+      "tracks": [],
+      "related": [
+        {
+          "name": "OM-Kamera",
+          "repo": "rony-x2/OM-Kamera",
+          "url": "https://github.com/rony-x2/OM-Kamera",
+          "status": "unverified",
+          "fact": "OM-Kamera README 写明作者在该机身 tested。这是应用能跑的作者自述，不是本站成像短名单，不画 available 条。"
+        },
+        {
+          "name": "Sony-PMCA-RE #760",
+          "repo": "ma1co/Sony-PMCA-RE",
+          "url": "https://github.com/ma1co/Sony-PMCA-RE/issues/760",
+          "status": "unverified",
+          "fact": "A6000 Loader3 与 A7R II 不同；不是功能、也不画条。"
+        }
+      ]
+    },
+    {
+      "id": "a6300",
+      "name": "α6300",
+      "code": "ILCE-6300",
+      "aka": [
+        "A6300"
+      ],
+      "firmware": "未单独建账",
+      "soc": "BIONZ X · OptimizedImage 为 UYVY（相对 A7R II 的 VYUY）",
+      "os": "PlayMemories (PMCA) · Android",
+      "evidence": false,
+      "family": "pmca-ilc",
+      "omkamera": "should-work",
+      "summary": "OM-Kamera 列入 should work。LUT 仓库用它对比色度顺序：A6300 为 UYVY，不能当成 A7R II 已验证。",
+      "noBarReason": "没有该机身独立的公开真机能力账本，不画进度条。不把 QEMU、论文或「应能跑」算成已经好用。",
+      "tracks": [],
+      "related": [
+        {
+          "name": "OM-Kamera",
+          "repo": "rony-x2/OM-Kamera",
+          "url": "https://github.com/rony-x2/OM-Kamera",
+          "status": "unverified",
+          "fact": "OM-Kamera README 把它列入 PlayMemories 28 款「should work」，作者未列为 tested。本站不据此画 available 条。"
+        }
+      ]
+    },
+    {
+      "id": "a6500",
+      "name": "α6500",
+      "code": "ILCE-6500",
+      "aka": [
+        "A6500"
+      ],
+      "firmware": "未单独建账",
+      "soc": "BIONZ X 世代 · PMCA",
+      "os": "PlayMemories (PMCA) · Android",
+      "evidence": false,
+      "family": "pmca-ilc",
+      "omkamera": "should-work",
+      "summary": "PMCA 可换镜头最后一代之一。OM-Kamera 列入 should work。早期 OpenMemories 研究常以它为样本，不等于本站短名单。",
+      "noBarReason": "没有该机身独立的公开真机能力账本，不画进度条。不把 QEMU、论文或「应能跑」算成已经好用。",
+      "tracks": [],
+      "related": [
+        {
+          "name": "OM-Kamera",
+          "repo": "rony-x2/OM-Kamera",
+          "url": "https://github.com/rony-x2/OM-Kamera",
+          "status": "unverified",
+          "fact": "OM-Kamera README 把它列入 PlayMemories 28 款「should work」，作者未列为 tested。本站不据此画 available 条。"
+        }
+      ]
+    },
+    {
+      "id": "nex5r",
+      "name": "NEX-5R",
+      "code": "NEX-5R",
+      "aka": [
+        "NEX-5R"
+      ],
+      "firmware": "未单独建账",
+      "soc": "PlayMemories 最早可换镜头之一（2012）",
+      "os": "PlayMemories (PMCA) · Android",
+      "evidence": false,
+      "family": "pmca-ilc",
+      "omkamera": "should-work",
+      "summary": "OM-Kamera 把 PMCA 上限定在 NEX-5R。无独立真机能力账本。",
+      "noBarReason": "没有该机身独立的公开真机能力账本，不画进度条。不把 QEMU、论文或「应能跑」算成已经好用。",
+      "tracks": [],
+      "related": [
+        {
+          "name": "OM-Kamera",
+          "repo": "rony-x2/OM-Kamera",
+          "url": "https://github.com/rony-x2/OM-Kamera",
+          "status": "unverified",
+          "fact": "OM-Kamera README 把它列入 PlayMemories 28 款「should work」，作者未列为 tested。本站不据此画 available 条。"
+        }
+      ]
+    },
+    {
+      "id": "nex5t",
+      "name": "NEX-5T",
+      "code": "NEX-5T",
+      "aka": [
+        "NEX-5T"
+      ],
+      "firmware": "未单独建账",
+      "soc": "PMCA",
+      "os": "PlayMemories (PMCA) · Android",
+      "evidence": false,
+      "family": "pmca-ilc",
+      "omkamera": "should-work",
+      "summary": "OM-Kamera 列入 should work。无独立真机能力账本。",
+      "noBarReason": "没有该机身独立的公开真机能力账本，不画进度条。不把 QEMU、论文或「应能跑」算成已经好用。",
+      "tracks": [],
+      "related": [
+        {
+          "name": "OM-Kamera",
+          "repo": "rony-x2/OM-Kamera",
+          "url": "https://github.com/rony-x2/OM-Kamera",
+          "status": "unverified",
+          "fact": "OM-Kamera README 把它列入 PlayMemories 28 款「should work」，作者未列为 tested。本站不据此画 available 条。"
+        }
+      ]
+    },
+    {
+      "id": "nex6",
+      "name": "NEX-6",
+      "code": "NEX-6",
+      "aka": [
+        "NEX-6"
+      ],
+      "firmware": "未单独建账",
+      "soc": "PMCA",
+      "os": "PlayMemories (PMCA) · Android",
+      "evidence": false,
+      "family": "pmca-ilc",
+      "omkamera": "should-work",
+      "summary": "OM-Kamera 列入 should work。无独立真机能力账本。",
+      "noBarReason": "没有该机身独立的公开真机能力账本，不画进度条。不把 QEMU、论文或「应能跑」算成已经好用。",
+      "tracks": [],
+      "related": [
+        {
+          "name": "OM-Kamera",
+          "repo": "rony-x2/OM-Kamera",
+          "url": "https://github.com/rony-x2/OM-Kamera",
+          "status": "unverified",
+          "fact": "OM-Kamera README 把它列入 PlayMemories 28 款「should work」，作者未列为 tested。本站不据此画 available 条。"
+        }
+      ]
+    },
+    {
+      "id": "rx100m3",
+      "name": "RX100 III",
+      "code": "DSC-RX100M3",
+      "aka": [
+        "RX100M3"
+      ],
+      "firmware": "未单独建账",
+      "soc": "PlayMemories 紧凑机",
+      "os": "PlayMemories (PMCA) · Android",
+      "evidence": false,
+      "family": "pmca-compact",
+      "omkamera": "should-work",
+      "summary": "OM-Kamera README 紧凑机 should work 列表中的型号。不是 Alpha 可换镜头，无独立真机能力账本。",
+      "noBarReason": "没有该机身独立的公开真机能力账本，不画进度条。不把 QEMU、论文或「应能跑」算成已经好用。",
+      "tracks": [],
+      "related": [
+        {
+          "name": "OM-Kamera",
+          "repo": "rony-x2/OM-Kamera",
+          "url": "https://github.com/rony-x2/OM-Kamera",
+          "status": "unverified",
+          "fact": "OM-Kamera README 把它列入 PlayMemories 28 款「should work」，作者未列为 tested。本站不据此画 available 条。"
+        }
+      ]
+    },
+    {
+      "id": "rx100m4",
+      "name": "RX100 IV",
+      "code": "DSC-RX100M4",
+      "aka": [
+        "RX100M4"
+      ],
+      "firmware": "未单独建账",
+      "soc": "PlayMemories 紧凑机",
+      "os": "PlayMemories (PMCA) · Android",
+      "evidence": false,
+      "family": "pmca-compact",
+      "omkamera": "should-work",
+      "summary": "OM-Kamera README 紧凑机 should work 列表中的型号。不是 Alpha 可换镜头，无独立真机能力账本。",
+      "noBarReason": "没有该机身独立的公开真机能力账本，不画进度条。不把 QEMU、论文或「应能跑」算成已经好用。",
+      "tracks": [],
+      "related": [
+        {
+          "name": "OM-Kamera",
+          "repo": "rony-x2/OM-Kamera",
+          "url": "https://github.com/rony-x2/OM-Kamera",
+          "status": "unverified",
+          "fact": "OM-Kamera README 把它列入 PlayMemories 28 款「should work」，作者未列为 tested。本站不据此画 available 条。"
+        }
+      ]
+    },
+    {
+      "id": "rx100m5",
+      "name": "RX100 V",
+      "code": "DSC-RX100M5",
+      "aka": [
+        "RX100M5"
+      ],
+      "firmware": "未单独建账",
+      "soc": "PlayMemories 紧凑机",
+      "os": "PlayMemories (PMCA) · Android",
+      "evidence": false,
+      "family": "pmca-compact",
+      "omkamera": "should-work",
+      "summary": "OM-Kamera README 紧凑机 should work 列表中的型号。不是 Alpha 可换镜头，无独立真机能力账本。",
+      "noBarReason": "没有该机身独立的公开真机能力账本，不画进度条。不把 QEMU、论文或「应能跑」算成已经好用。",
+      "tracks": [],
+      "related": [
+        {
+          "name": "OM-Kamera",
+          "repo": "rony-x2/OM-Kamera",
+          "url": "https://github.com/rony-x2/OM-Kamera",
+          "status": "unverified",
+          "fact": "OM-Kamera README 把它列入 PlayMemories 28 款「should work」，作者未列为 tested。本站不据此画 available 条。"
+        }
+      ]
+    },
+    {
+      "id": "rx10m2",
+      "name": "RX10 II",
+      "code": "DSC-RX10M2",
+      "aka": [
+        "RX10M2"
+      ],
+      "firmware": "未单独建账",
+      "soc": "PlayMemories 紧凑机",
+      "os": "PlayMemories (PMCA) · Android",
+      "evidence": false,
+      "family": "pmca-compact",
+      "omkamera": "should-work",
+      "summary": "OM-Kamera README 紧凑机 should work 列表中的型号。不是 Alpha 可换镜头，无独立真机能力账本。",
+      "noBarReason": "没有该机身独立的公开真机能力账本，不画进度条。不把 QEMU、论文或「应能跑」算成已经好用。",
+      "tracks": [],
+      "related": [
+        {
+          "name": "OM-Kamera",
+          "repo": "rony-x2/OM-Kamera",
+          "url": "https://github.com/rony-x2/OM-Kamera",
+          "status": "unverified",
+          "fact": "OM-Kamera README 把它列入 PlayMemories 28 款「should work」，作者未列为 tested。本站不据此画 available 条。"
+        }
+      ]
+    },
+    {
+      "id": "rx10m3",
+      "name": "RX10 III",
+      "code": "DSC-RX10M3",
+      "aka": [
+        "RX10M3"
+      ],
+      "firmware": "未单独建账",
+      "soc": "PlayMemories 紧凑机",
+      "os": "PlayMemories (PMCA) · Android",
+      "evidence": false,
+      "family": "pmca-compact",
+      "omkamera": "should-work",
+      "summary": "OM-Kamera README 紧凑机 should work 列表中的型号。不是 Alpha 可换镜头，无独立真机能力账本。",
+      "noBarReason": "没有该机身独立的公开真机能力账本，不画进度条。不把 QEMU、论文或「应能跑」算成已经好用。",
+      "tracks": [],
+      "related": [
+        {
+          "name": "OM-Kamera",
+          "repo": "rony-x2/OM-Kamera",
+          "url": "https://github.com/rony-x2/OM-Kamera",
+          "status": "unverified",
+          "fact": "OM-Kamera README 把它列入 PlayMemories 28 款「should work」，作者未列为 tested。本站不据此画 available 条。"
+        }
+      ]
+    },
+    {
+      "id": "rx1rm2",
+      "name": "RX1R II",
+      "code": "DSC-RX1RM2",
+      "aka": [
+        "RX1RM2"
+      ],
+      "firmware": "未单独建账",
+      "soc": "PlayMemories 紧凑机",
+      "os": "PlayMemories (PMCA) · Android",
+      "evidence": false,
+      "family": "pmca-compact",
+      "omkamera": "should-work",
+      "summary": "OM-Kamera README 紧凑机 should work 列表中的型号。不是 Alpha 可换镜头，无独立真机能力账本。",
+      "noBarReason": "没有该机身独立的公开真机能力账本，不画进度条。不把 QEMU、论文或「应能跑」算成已经好用。",
+      "tracks": [],
+      "related": [
+        {
+          "name": "OM-Kamera",
+          "repo": "rony-x2/OM-Kamera",
+          "url": "https://github.com/rony-x2/OM-Kamera",
+          "status": "unverified",
+          "fact": "OM-Kamera README 把它列入 PlayMemories 28 款「should work」，作者未列为 tested。本站不据此画 available 条。"
+        }
+      ]
+    },
+    {
+      "id": "hx60",
+      "name": "HX60",
+      "code": "DSC-HX60",
+      "aka": [
+        "HX60"
+      ],
+      "firmware": "未单独建账",
+      "soc": "PlayMemories 紧凑机",
+      "os": "PlayMemories (PMCA) · Android",
+      "evidence": false,
+      "family": "pmca-compact",
+      "omkamera": "should-work",
+      "summary": "OM-Kamera README 紧凑机 should work 列表中的型号。不是 Alpha 可换镜头，无独立真机能力账本。",
+      "noBarReason": "没有该机身独立的公开真机能力账本，不画进度条。不把 QEMU、论文或「应能跑」算成已经好用。",
+      "tracks": [],
+      "related": [
+        {
+          "name": "OM-Kamera",
+          "repo": "rony-x2/OM-Kamera",
+          "url": "https://github.com/rony-x2/OM-Kamera",
+          "status": "unverified",
+          "fact": "OM-Kamera README 把它列入 PlayMemories 28 款「should work」，作者未列为 tested。本站不据此画 available 条。"
+        }
+      ]
+    },
+    {
+      "id": "hx80",
+      "name": "HX80",
+      "code": "DSC-HX80",
+      "aka": [
+        "HX80"
+      ],
+      "firmware": "未单独建账",
+      "soc": "PlayMemories 紧凑机",
+      "os": "PlayMemories (PMCA) · Android",
+      "evidence": false,
+      "family": "pmca-compact",
+      "omkamera": "should-work",
+      "summary": "OM-Kamera README 紧凑机 should work 列表中的型号。不是 Alpha 可换镜头，无独立真机能力账本。",
+      "noBarReason": "没有该机身独立的公开真机能力账本，不画进度条。不把 QEMU、论文或「应能跑」算成已经好用。",
+      "tracks": [],
+      "related": [
+        {
+          "name": "OM-Kamera",
+          "repo": "rony-x2/OM-Kamera",
+          "url": "https://github.com/rony-x2/OM-Kamera",
+          "status": "unverified",
+          "fact": "OM-Kamera README 把它列入 PlayMemories 28 款「should work」，作者未列为 tested。本站不据此画 available 条。"
+        }
+      ]
+    },
+    {
+      "id": "hx90",
+      "name": "HX90",
+      "code": "DSC-HX90",
+      "aka": [
+        "HX90"
+      ],
+      "firmware": "未单独建账",
+      "soc": "PlayMemories 紧凑机",
+      "os": "PlayMemories (PMCA) · Android",
+      "evidence": false,
+      "family": "pmca-compact",
+      "omkamera": "should-work",
+      "summary": "OM-Kamera README 紧凑机 should work 列表中的型号。不是 Alpha 可换镜头，无独立真机能力账本。",
+      "noBarReason": "没有该机身独立的公开真机能力账本，不画进度条。不把 QEMU、论文或「应能跑」算成已经好用。",
+      "tracks": [],
+      "related": [
+        {
+          "name": "OM-Kamera",
+          "repo": "rony-x2/OM-Kamera",
+          "url": "https://github.com/rony-x2/OM-Kamera",
+          "status": "unverified",
+          "fact": "OM-Kamera README 把它列入 PlayMemories 28 款「should work」，作者未列为 tested。本站不据此画 available 条。"
+        }
+      ]
+    },
+    {
+      "id": "hx400",
+      "name": "HX400",
+      "code": "DSC-HX400",
+      "aka": [
+        "HX400"
+      ],
+      "firmware": "未单独建账",
+      "soc": "PlayMemories 紧凑机",
+      "os": "PlayMemories (PMCA) · Android",
+      "evidence": false,
+      "family": "pmca-compact",
+      "omkamera": "should-work",
+      "summary": "OM-Kamera README 紧凑机 should work 列表中的型号。不是 Alpha 可换镜头，无独立真机能力账本。",
+      "noBarReason": "没有该机身独立的公开真机能力账本，不画进度条。不把 QEMU、论文或「应能跑」算成已经好用。",
+      "tracks": [],
+      "related": [
+        {
+          "name": "OM-Kamera",
+          "repo": "rony-x2/OM-Kamera",
+          "url": "https://github.com/rony-x2/OM-Kamera",
+          "status": "unverified",
+          "fact": "OM-Kamera README 把它列入 PlayMemories 28 款「should work」，作者未列为 tested。本站不据此画 available 条。"
+        }
+      ]
+    },
+    {
+      "id": "hx60v",
+      "name": "HX60V",
+      "code": "DSC-HX60V",
+      "aka": [
+        "HX60V"
+      ],
+      "firmware": "未单独建账",
+      "soc": "PlayMemories 紧凑机",
+      "os": "PlayMemories (PMCA) · Android",
+      "evidence": false,
+      "family": "pmca-compact",
+      "omkamera": "should-work",
+      "summary": "OM-Kamera README 紧凑机 should work 列表中的型号。不是 Alpha 可换镜头，无独立真机能力账本。",
+      "noBarReason": "没有该机身独立的公开真机能力账本，不画进度条。不把 QEMU、论文或「应能跑」算成已经好用。",
+      "tracks": [],
+      "related": [
+        {
+          "name": "OM-Kamera",
+          "repo": "rony-x2/OM-Kamera",
+          "url": "https://github.com/rony-x2/OM-Kamera",
+          "status": "unverified",
+          "fact": "OM-Kamera README 把它列入 PlayMemories 28 款「should work」，作者未列为 tested。本站不据此画 available 条。"
+        }
+      ]
+    },
+    {
+      "id": "hx90v",
+      "name": "HX90V",
+      "code": "DSC-HX90V",
+      "aka": [
+        "HX90V"
+      ],
+      "firmware": "未单独建账",
+      "soc": "PlayMemories 紧凑机",
+      "os": "PlayMemories (PMCA) · Android",
+      "evidence": false,
+      "family": "pmca-compact",
+      "omkamera": "should-work",
+      "summary": "OM-Kamera README 紧凑机 should work 列表中的型号。不是 Alpha 可换镜头，无独立真机能力账本。",
+      "noBarReason": "没有该机身独立的公开真机能力账本，不画进度条。不把 QEMU、论文或「应能跑」算成已经好用。",
+      "tracks": [],
+      "related": [
+        {
+          "name": "OM-Kamera",
+          "repo": "rony-x2/OM-Kamera",
+          "url": "https://github.com/rony-x2/OM-Kamera",
+          "status": "unverified",
+          "fact": "OM-Kamera README 把它列入 PlayMemories 28 款「should work」，作者未列为 tested。本站不据此画 available 条。"
+        }
+      ]
+    },
+    {
+      "id": "hx400v",
+      "name": "HX400V",
+      "code": "DSC-HX400V",
+      "aka": [
+        "HX400V"
+      ],
+      "firmware": "未单独建账",
+      "soc": "PlayMemories 紧凑机",
+      "os": "PlayMemories (PMCA) · Android",
+      "evidence": false,
+      "family": "pmca-compact",
+      "omkamera": "should-work",
+      "summary": "OM-Kamera README 紧凑机 should work 列表中的型号。不是 Alpha 可换镜头，无独立真机能力账本。",
+      "noBarReason": "没有该机身独立的公开真机能力账本，不画进度条。不把 QEMU、论文或「应能跑」算成已经好用。",
+      "tracks": [],
+      "related": [
+        {
+          "name": "OM-Kamera",
+          "repo": "rony-x2/OM-Kamera",
+          "url": "https://github.com/rony-x2/OM-Kamera",
+          "status": "unverified",
+          "fact": "OM-Kamera README 把它列入 PlayMemories 28 款「should work」，作者未列为 tested。本站不据此画 available 条。"
+        }
+      ]
+    },
+    {
+      "id": "wx500",
+      "name": "WX500",
+      "code": "DSC-WX500",
+      "aka": [
+        "WX500"
+      ],
+      "firmware": "未单独建账",
+      "soc": "PlayMemories 紧凑机",
+      "os": "PlayMemories (PMCA) · Android",
+      "evidence": false,
+      "family": "pmca-compact",
+      "omkamera": "should-work",
+      "summary": "OM-Kamera README 紧凑机 should work 列表中的型号。不是 Alpha 可换镜头，无独立真机能力账本。",
+      "noBarReason": "没有该机身独立的公开真机能力账本，不画进度条。不把 QEMU、论文或「应能跑」算成已经好用。",
+      "tracks": [],
+      "related": [
+        {
+          "name": "OM-Kamera",
+          "repo": "rony-x2/OM-Kamera",
+          "url": "https://github.com/rony-x2/OM-Kamera",
+          "status": "unverified",
+          "fact": "OM-Kamera README 把它列入 PlayMemories 28 款「should work」，作者未列为 tested。本站不据此画 available 条。"
+        }
+      ]
+    },
+    {
+      "id": "a7iii",
+      "name": "α7 III",
+      "code": "ILCE-7M3",
+      "aka": [
+        "A7III",
+        "A7 III"
+      ],
+      "firmware": "未单独建账",
+      "soc": "无 PlayMemories",
+      "os": "无 Android / 无 PMCA",
+      "evidence": false,
+      "family": "post-pmca",
+      "omkamera": null,
+      "summary": "无 PMCA 的后续 Alpha。 即便与 α7R III 同期，也不能把 RAM 第 7 类菜单或 4 管线 LUT 算到 III 上。",
+      "noBarReason": "2017 年后机身无 PlayMemories。没有公开真机短名单，不把 α7R III / IIIA 的仓库算过来，也不画条。",
+      "tracks": [],
+      "related": []
+    },
+    {
+      "id": "a9",
+      "name": "α9",
+      "code": "ILCE-9",
+      "aka": [
+        "A9"
+      ],
+      "firmware": "未单独建账",
+      "soc": "无 PlayMemories",
+      "os": "无 Android / 无 PMCA",
+      "evidence": false,
+      "family": "post-pmca",
+      "omkamera": null,
+      "summary": "无 PMCA 的后续 Alpha。",
+      "noBarReason": "2017 年后机身无 PlayMemories。没有公开真机短名单，不把 α7R III / IIIA 的仓库算过来，也不画条。",
+      "tracks": [],
+      "related": []
+    },
+    {
+      "id": "a9ii",
+      "name": "α9 II",
+      "code": "ILCE-9M2",
+      "aka": [
+        "A9II",
+        "A9 II"
+      ],
+      "firmware": "未单独建账",
+      "soc": "无 PlayMemories",
+      "os": "无 Android / 无 PMCA",
+      "evidence": false,
+      "family": "post-pmca",
+      "omkamera": null,
+      "summary": "无 PMCA 的后续 Alpha。",
+      "noBarReason": "2017 年后机身无 PlayMemories。没有公开真机短名单，不把 α7R III / IIIA 的仓库算过来，也不画条。",
+      "tracks": [],
+      "related": []
+    },
+    {
+      "id": "a7riv",
+      "name": "α7R IV",
+      "code": "ILCE-7RM4",
+      "aka": [
+        "A7R4",
+        "A7R IV"
+      ],
+      "firmware": "未单独建账",
+      "soc": "无 PlayMemories",
+      "os": "无 Android / 无 PMCA",
+      "evidence": false,
+      "family": "post-pmca",
+      "omkamera": null,
+      "summary": "无 PMCA 的后续 Alpha。",
+      "noBarReason": "2017 年后机身无 PlayMemories。没有公开真机短名单，不把 α7R III / IIIA 的仓库算过来，也不画条。",
+      "tracks": [],
+      "related": []
+    },
+    {
+      "id": "a7siii",
+      "name": "α7S III",
+      "code": "ILCE-7SM3",
+      "aka": [
+        "A7S3",
+        "A7S III"
+      ],
+      "firmware": "未单独建账",
+      "soc": "无 PlayMemories",
+      "os": "无 Android / 无 PMCA",
+      "evidence": false,
+      "family": "post-pmca",
+      "omkamera": null,
+      "summary": "无 PMCA 的后续 Alpha。",
+      "noBarReason": "2017 年后机身无 PlayMemories。没有公开真机短名单，不把 α7R III / IIIA 的仓库算过来，也不画条。",
+      "tracks": [],
+      "related": []
+    },
+    {
+      "id": "a1",
+      "name": "α1",
+      "code": "ILCE-1",
+      "aka": [
+        "A1"
+      ],
+      "firmware": "未单独建账",
+      "soc": "无 PlayMemories",
+      "os": "无 Android / 无 PMCA",
+      "evidence": false,
+      "family": "post-pmca",
+      "omkamera": null,
+      "summary": "无 PMCA 的后续 Alpha。",
+      "noBarReason": "2017 年后机身无 PlayMemories。没有公开真机短名单，不把 α7R III / IIIA 的仓库算过来，也不画条。",
+      "tracks": [],
+      "related": []
+    },
+    {
+      "id": "a7c",
+      "name": "α7C",
+      "code": "ILCE-7C",
+      "aka": [
+        "A7C"
+      ],
+      "firmware": "未单独建账",
+      "soc": "无 PlayMemories",
+      "os": "无 Android / 无 PMCA",
+      "evidence": false,
+      "family": "post-pmca",
+      "omkamera": null,
+      "summary": "无 PMCA 的后续 Alpha。",
+      "noBarReason": "2017 年后机身无 PlayMemories。没有公开真机短名单，不把 α7R III / IIIA 的仓库算过来，也不画条。",
+      "tracks": [],
+      "related": []
+    },
+    {
+      "id": "a7iv",
+      "name": "α7 IV",
+      "code": "ILCE-7M4",
+      "aka": [
+        "A7IV",
+        "A7 IV"
+      ],
+      "firmware": "未单独建账",
+      "soc": "无 PlayMemories",
+      "os": "无 Android / 无 PMCA",
+      "evidence": false,
+      "family": "post-pmca",
+      "omkamera": null,
+      "summary": "无 PMCA 的后续 Alpha。",
+      "noBarReason": "2017 年后机身无 PlayMemories。没有公开真机短名单，不把 α7R III / IIIA 的仓库算过来，也不画条。",
+      "tracks": [],
+      "related": []
+    },
+    {
+      "id": "a7rv",
+      "name": "α7R V",
+      "code": "ILCE-7RM5",
+      "aka": [
+        "A7R5",
+        "A7R V"
+      ],
+      "firmware": "未单独建账",
+      "soc": "无 PlayMemories",
+      "os": "无 Android / 无 PMCA",
+      "evidence": false,
+      "family": "post-pmca",
+      "omkamera": null,
+      "summary": "无 PMCA 的后续 Alpha。",
+      "noBarReason": "2017 年后机身无 PlayMemories。没有公开真机短名单，不把 α7R III / IIIA 的仓库算过来，也不画条。",
+      "tracks": [],
+      "related": []
+    },
+    {
+      "id": "a7cii",
+      "name": "α7C II",
+      "code": "ILCE-7CM2",
+      "aka": [
+        "A7C2",
+        "A7C II"
+      ],
+      "firmware": "未单独建账",
+      "soc": "无 PlayMemories",
+      "os": "无 Android / 无 PMCA",
+      "evidence": false,
+      "family": "post-pmca",
+      "omkamera": null,
+      "summary": "无 PMCA 的后续 Alpha。 a7r3-qemu 文档里的「A7C2 风格菜单」是仿真 UI 叠层，不是这台机身的真机交付。",
+      "noBarReason": "2017 年后机身无 PlayMemories。没有公开真机短名单，不把 α7R III / IIIA 的仓库算过来，也不画条。",
+      "tracks": [],
+      "related": []
+    },
+    {
+      "id": "a7cr",
+      "name": "α7CR",
+      "code": "ILCE-7CR",
+      "aka": [
+        "A7CR"
+      ],
+      "firmware": "未单独建账",
+      "soc": "无 PlayMemories",
+      "os": "无 Android / 无 PMCA",
+      "evidence": false,
+      "family": "post-pmca",
+      "omkamera": null,
+      "summary": "无 PMCA 的后续 Alpha。",
+      "noBarReason": "2017 年后机身无 PlayMemories。没有公开真机短名单，不把 α7R III / IIIA 的仓库算过来，也不画条。",
+      "tracks": [],
+      "related": []
+    },
+    {
+      "id": "a9iii",
+      "name": "α9 III",
+      "code": "ILCE-9M3",
+      "aka": [
+        "A9III",
+        "A9 III"
+      ],
+      "firmware": "未单独建账",
+      "soc": "无 PlayMemories",
+      "os": "无 Android / 无 PMCA",
+      "evidence": false,
+      "family": "post-pmca",
+      "omkamera": null,
+      "summary": "无 PMCA 的后续 Alpha。",
+      "noBarReason": "2017 年后机身无 PlayMemories。没有公开真机短名单，不把 α7R III / IIIA 的仓库算过来，也不画条。",
+      "tracks": [],
+      "related": []
+    },
+    {
+      "id": "a1ii",
+      "name": "α1 II",
+      "code": "ILCE-1M2",
+      "aka": [
+        "A1II",
+        "A1 II"
+      ],
+      "firmware": "未单独建账",
+      "soc": "无 PlayMemories",
+      "os": "无 Android / 无 PMCA",
+      "evidence": false,
+      "family": "post-pmca",
+      "omkamera": null,
+      "summary": "无 PMCA 的后续 Alpha。",
+      "noBarReason": "2017 年后机身无 PlayMemories。没有公开真机短名单，不把 α7R III / IIIA 的仓库算过来，也不画条。",
+      "tracks": [],
+      "related": []
     }
   ],
-  "otherBodiesNote": "其他 Alpha 机身没有单独进度条。OM-Kamera 宣称覆盖约 28 款 PMCA 机身，本站不据此给未点名机型打可用率。A7 / A7R / A6000 等仅在对应仓库自己的兼容列表里查看。",
+  "otherBodiesNote": "进度条只统计 evidence=true 的三台（α7R II / III / IIIA）。其余卡片来自 OM-Kamera README 的 28 款 PMCA 名单，以及常见后续无 PMCA Alpha；「should work」或作者 tested 不等于本站 available。",
   "projects": [
     {
       "id": "sony-lut-camera",
@@ -199,7 +1176,9 @@
       "license": "GPL-3.0",
       "stars": 53,
       "date": "2026-12-09 16:17 UTC+8",
-      "bodies": ["a7r2"],
+      "bodies": [
+        "a7r2"
+      ],
       "tier": "useful",
       "verification": "A7R II FW 4.01 真机通过",
       "works": "机内全尺寸 .cube 3D LUT 照片直出、自定义白平衡、P/A/S/M、原片/成片双存、诊断包。突破 Dalvik 24 MiB 堆，mmap 42MP OptimizedImage，并修复 A7R II 的 VYUY 色度反转。",
@@ -213,7 +1192,9 @@
       "license": "GPL-3.0",
       "stars": 13,
       "date": "2026-12-03 22:08 UTC+8",
-      "bodies": ["a7r2"],
+      "bodies": [
+        "a7r2"
+      ],
       "tier": "useful",
       "verification": "专为 A7R II FW 4.01 移植",
       "works": "42MP 完整 3D LUT、77 款 Recipe Lab 配方、4K XAVC S、C3 实时胶片架、手机 Wi-Fi 同步，并集成 OpenMemories-Tweak。针对 OSD 图层被 RGB 矩阵染色提供 originalPreviewOnly 策略。",
@@ -227,7 +1208,9 @@
       "license": "GPL-3.0 + 附加条款",
       "stars": 1505,
       "date": "2026-12-03 07:53 UTC+8",
-      "bodies": ["a7r2"],
+      "bodies": [
+        "a7r2"
+      ],
       "tier": "useful",
       "verification": "A7R II FW 4.01 真机验证硬件 PP",
       "works": "新增 jni/rlisp：经 /dev/mem 写 ISP Gamma/Matrix（S-Log2/3、HLG、Cine1–4），零快门延迟。另有 Wi-Fi 传手机（含 RAW/MP4/AVCHD）与二维码配方。",
@@ -241,7 +1224,9 @@
       "license": "MIT",
       "stars": 2,
       "date": "2026-12-08 00:23 UTC+8",
-      "bodies": ["a7r2"],
+      "bodies": [
+        "a7r2"
+      ],
       "tier": "useful",
       "verification": "在 A7R II 上开发并实测",
       "works": "41 款胶片风格后台转换、分层颗粒与 CineStill 800T 辉光、A7R II 专属胶片固有白平衡、24/36 张不可回看 Film Mode、1.2× 旁轴框线、C1 浏览器传图。",
@@ -255,7 +1240,9 @@
       "license": "MIT",
       "stars": 2,
       "date": "2026-11-02 00:08 UTC+8",
-      "bodies": ["a7r2"],
+      "bodies": [
+        "a7r2"
+      ],
       "tier": "useful",
       "verification": "A7R II FW 4.01 验证 Backup 矩阵表",
       "works": "把富士/徕卡色彩写入原生创意风格与 PP（属性 0x00030001，1536 字节 / 17 组 3×3）。改完后 P/A/S/M、录像与 PC 遥控直接生效，不必开 App。",
@@ -269,7 +1256,9 @@
       "license": "MIT",
       "stars": 6,
       "date": "2026-11-24 08:48 UTC+8",
-      "bodies": ["a7r2"],
+      "bodies": [
+        "a7r2"
+      ],
       "tier": "useful",
       "verification": "面向 A7 II / A7R II 等约 28 款 PMCA 机身；非 A7R II 专用",
       "works": "完整开源替代相机软件：新式菜单、斑马/峰值/放大对焦、Holy Grail 延时、多张 ARW 堆栈导出 DNG/TIFF/HEIC/AVIF、纯 Java SMB 3.1.1、浏览器遥控、AI 助手 MCP。",
@@ -283,7 +1272,9 @@
       "license": "GPL-3.0",
       "stars": 83,
       "date": "2026-12-09 23:22 UTC+8",
-      "bodies": ["a7r3"],
+      "bodies": [
+        "a7r3"
+      ],
       "tier": "useful",
       "verification": "ILCE-7RM3 FW 3.10 真机验证",
       "works": "纯 RAM 注入原生第 7 大类菜单：4 管线硬件 LUT、触控、B 门 14-bit RAW、M 档 >30s、STAPLE 追焦、UI 60fps、LCD VPH 校色、包围对焦、5 GHz Wi-Fi。关机或 quit 即回原厂。",
@@ -297,7 +1288,9 @@
       "license": "MIT（代码）+ GPL-3.0（随包 LUT/浮窗）",
       "stars": 8,
       "date": "2026-12-09 20:53 UTC+8",
-      "bodies": ["a7r3a"],
+      "bodies": [
+        "a7r3a"
+      ],
       "tier": "useful",
       "verification": "ILCE-7RM3A FW 1.00 真机验证",
       "works": "III 拓展菜单的 IIIA 移植：专用 a7r3_fl4_r3a.ko、长按 Fn LUT 浮窗、B 门 14-bit RAW、UI 60fps、菜单触控与双指缩放。",
@@ -311,7 +1304,9 @@
       "license": "GPL-3.0",
       "stars": 2,
       "date": "2026-12-05 04:15 UTC+8",
-      "bodies": ["a7r3"],
+      "bodies": [
+        "a7r3"
+      ],
       "tier": "useful",
       "verification": "Android 手机 OTG 注入器（A7R3Probe / CinePivot）",
       "works": "无需电脑与 Termux，OTG 把第 7 大类菜单和 LUT 包注入 A7R III 内存。",
@@ -326,7 +1321,9 @@
       "url": "https://github.com/PrintStructor/sony-cxd90014-swd-recovery",
       "license": "见仓库",
       "date": "2026-11-28 00:08 UTC+8",
-      "bodies": ["a7r2"],
+      "bodies": [
+        "a7r2"
+      ],
       "tier": "safety",
       "verification": "A7R II FW 4.01 无限重启实机诊断",
       "works": "不是功能。配合 PMCA-RE Issue #760：用主板 CL1100/CL1101 免焊 SWD 读 klog/alog，在 Loader3 0xc01f15a2 强进 Updater，再删问题 APK。",

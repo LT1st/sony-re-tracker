@@ -74,16 +74,100 @@ function renderLegend(legend) {
     .join("");
 }
 
+function hasBar(cam) {
+  return cam.evidence === true && Array.isArray(cam.tracks) && cam.tracks.length > 0;
+}
+
+const FAMILY_LABEL = {
+  "pmca-ilc": "PMCA 可换镜头",
+  "pmca-compact": "PMCA 紧凑机",
+  "post-pmca": "无 PMCA Alpha",
+};
+
+function relatedList(cam) {
+  const items = cam.related || [];
+  if (!items.length) return "";
+  return `<ul class="related">${items
+    .map(
+      (r) => `<li>
+        <span class="status-chip ${r.status || "unverified"}">${r.status || "unverified"}</span>
+        <a href="${r.url}">${r.name}</a>
+        <span class="related-fact">${oneLine(r.fact)}</span>
+      </li>`
+    )
+    .join("")}</ul>`;
+}
+
+function evidenceCard(cam) {
+  const counts = countTracks(cam.tracks);
+  const h = honestHeadline(counts);
+  const pills = cam.tracks
+    .map((t) => `<li class="${t.status}" title="${t.note}">${t.label}</li>`)
+    .join("");
+  return `<article class="camera" id="${cam.id}" data-family="${cam.family || ""}" data-bar="1">
+    <div class="camera-head">
+      <div>
+        <h3>${cam.name}</h3>
+        <p class="spec">${cam.code} · ${cam.firmware} · ${cam.soc}<br>${cam.os}</p>
+      </div>
+      <div class="score"><b>${h.usable} <span>/ ${h.total}</span></b>真机 available</div>
+    </div>
+    ${renderBar(counts)}
+    <p class="summary">${cam.summary}</p>
+    <ul class="track-pills">${pills}</ul>
+  </article>`;
+}
+
+function catalogCard(cam) {
+  const omk =
+    cam.omkamera === "tested"
+      ? `<span class="tag tested">OM-Kamera 作者实测</span>`
+      : cam.omkamera === "should-work"
+        ? `<span class="tag claimed">OM-Kamera should work</span>`
+        : `<span class="tag none">无 PMCA 名单</span>`;
+  return `<article class="camera catalog" id="${cam.id}" data-family="${cam.family || ""}" data-bar="0">
+    <div class="camera-head">
+      <div>
+        <h3>${cam.name}</h3>
+        <p class="spec">${cam.code}<br>${cam.os}</p>
+      </div>
+      ${omk}
+    </div>
+    <p class="no-bar">${cam.noBarReason || "没有公开真机能力账本，不画进度条。"}</p>
+    <p class="summary">${cam.summary}</p>
+    ${relatedList(cam)}
+  </article>`;
+}
+
 function renderCameras(data) {
-  const allTracks = data.cameras.flatMap((c) => c.tracks);
-  const overall = countTracks(allTracks);
+  const evidenced = data.cameras.filter(hasBar);
+  const catalog = data.cameras.filter((c) => !hasBar(c));
+  const overall = countTracks(evidenced.flatMap((c) => c.tracks));
   const head = honestHeadline(overall);
+
+  const index = `<div class="cam-index" aria-label="机身目录">
+    ${data.cameras
+      .map((c) => {
+        const kind = hasBar(c) ? "has-bar" : "no-bar-link";
+        return `<a class="${kind}" href="#${c.id}">${c.name}</a>`;
+      })
+      .join("")}
+  </div>`;
+
+  const filters = `<div class="filters" role="toolbar" aria-label="按平台筛选机身">
+    <button type="button" data-cam-filter="all" aria-pressed="true">全部 ${data.cameras.length}</button>
+    <button type="button" data-cam-filter="bar" aria-pressed="false">有进度条 ${evidenced.length}</button>
+    <button type="button" data-cam-filter="pmca-ilc" aria-pressed="false">${FAMILY_LABEL["pmca-ilc"]}</button>
+    <button type="button" data-cam-filter="pmca-compact" aria-pressed="false">${FAMILY_LABEL["pmca-compact"]}</button>
+    <button type="button" data-cam-filter="post-pmca" aria-pressed="false">${FAMILY_LABEL["post-pmca"]}</button>
+  </div>`;
+
   const overallHtml = `
     <div class="overall">
       <div class="overall-head">
         <div>
           <p class="kicker">Overall</p>
-          <h3>三款有证据的机身合计</h3>
+          <h3>有证据机身合计（${evidenced.length} 台）</h3>
         </div>
         <div class="score"><b>${head.usable} <span>/ ${head.total}</span></b>真机 available</div>
       </div>
@@ -91,32 +175,20 @@ function renderCameras(data) {
     </div>
   `;
 
-  const cards = data.cameras
-    .map((cam) => {
-      const counts = countTracks(cam.tracks);
-      const h = honestHeadline(counts);
-      const pills = cam.tracks
-        .map(
-          (t) =>
-            `<li class="${t.status}" title="${t.note}">${t.label}</li>`
-        )
-        .join("");
-      return `<article class="camera" id="${cam.id}">
-        <div class="camera-head">
-          <div>
-            <h3>${cam.name}</h3>
-            <p class="spec">${cam.code} · ${cam.firmware} · ${cam.soc}<br>${cam.os}</p>
-          </div>
-          <div class="score"><b>${h.usable} <span>/ ${h.total}</span></b>真机 available</div>
-        </div>
-        ${renderBar(counts)}
-        <p class="summary">${cam.summary}</p>
-        <ul class="track-pills">${pills}</ul>
-      </article>`;
-    })
+  const groups = [
+    ["有进度条", evidenced.map(evidenceCard).join(""), "camera-grid"],
+    [FAMILY_LABEL["pmca-ilc"], catalog.filter((c) => c.family === "pmca-ilc").map(catalogCard).join(""), "catalog-grid"],
+    [FAMILY_LABEL["pmca-compact"], catalog.filter((c) => c.family === "pmca-compact").map(catalogCard).join(""), "catalog-grid"],
+    [FAMILY_LABEL["post-pmca"], catalog.filter((c) => c.family === "post-pmca").map(catalogCard).join(""), "catalog-grid"],
+  ]
+    .filter(([, html]) => html)
+    .map(
+      ([title, html, cls]) =>
+        `<div class="cam-group"><h3 class="group-title">${title}</h3><div class="${cls}">${html}</div></div>`
+    )
     .join("");
 
-  return `${overallHtml}<div class="camera-grid">${cards}</div>
+  return `${filters}${index}${overallHtml}${groups}
     <p class="aside">${data.otherBodiesNote}</p>`;
 }
 
@@ -137,6 +209,31 @@ function implCard(p) {
   </article>`;
 }
 
+function bindCamFilters() {
+  const bar = $(".filters");
+  if (!bar) return;
+  bar.addEventListener("click", (ev) => {
+    const btn = ev.target.closest("button[data-cam-filter]");
+    if (!btn) return;
+    const key = btn.dataset.camFilter;
+    bar.querySelectorAll("button").forEach((b) =>
+      b.setAttribute("aria-pressed", String(b === btn))
+    );
+    document.querySelectorAll("#cameras .camera").forEach((card) => {
+      const family = card.getAttribute("data-family") || "";
+      const has = card.getAttribute("data-bar") === "1";
+      let show = true;
+      if (key === "bar") show = has;
+      else if (key !== "all") show = family === key;
+      card.hidden = !show;
+    });
+    document.querySelectorAll("#cameras .cam-group").forEach((g) => {
+      const visible = [...g.querySelectorAll(".camera")].some((c) => !c.hidden);
+      g.hidden = !visible;
+    });
+  });
+}
+
 function renderProjects(data) {
   const groups = data.cameras
     .map((cam) => {
@@ -144,6 +241,7 @@ function renderProjects(data) {
       const safety = (data.safety || []).filter((p) =>
         (p.bodies || []).includes(cam.id)
       );
+      if (!items.length && !safety.length) return "";
       const cards = [...items, ...safety].map(implCard).join("");
       const n = items.length + safety.length;
       return `<div class="impl-group" id="impl-${cam.id}">
@@ -217,11 +315,14 @@ async function main() {
   const data = await res.json();
   $("#updated").textContent = formatStamp(data.updatedAt, data.timezoneLabel);
   $("#disclaimer").textContent = data.disclaimer;
+  const evidenced = data.cameras.filter(hasBar).length;
+  $("#body-count").textContent = `${data.cameras.length} 台 · 其中 ${evidenced} 台有条`;
   $("#legend").innerHTML = renderLegend(data.legend);
   $("#cameras").innerHTML = renderCameras(data);
   $("#projects").innerHTML = renderProjects(data);
   $("#news-list").innerHTML = renderNews(data.news);
   $("#changelog-list").innerHTML = renderChangelog(data.news);
+  bindCamFilters();
   markActiveNav();
   document.body.dataset.ready = "1";
 }

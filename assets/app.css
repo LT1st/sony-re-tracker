@@ -363,6 +363,133 @@ h2 {
   gap: 20px;
 }
 
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.filters button {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 13px;
+  padding: 6px 11px;
+  cursor: pointer;
+  border-radius: 999px;
+}
+
+.filters button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--ink);
+  background: var(--accent-soft);
+}
+
+.cam-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 18px;
+}
+
+.cam-index a {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
+.cam-index a:hover,
+.cam-index a.has-bar {
+  color: var(--ink);
+}
+
+.cam-index a.has-bar {
+  border-color: color-mix(in srgb, var(--available) 45%, transparent);
+  color: var(--available);
+}
+
+.group-title {
+  margin: 22px 0 12px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.camera.catalog {
+  padding: 16px 16px 14px;
+}
+
+.camera.catalog::before,
+.camera.catalog::after {
+  display: none;
+}
+
+.camera.catalog h3 {
+  font-size: 22px;
+}
+
+.no-bar {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 8px;
+  color: var(--faint);
+  font-size: 12px;
+  font-family: var(--mono);
+}
+
+.tag {
+  flex: none;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.tag.tested {
+  color: var(--simulated);
+  border-color: color-mix(in srgb, var(--simulated) 40%, transparent);
+}
+
+.tag.claimed {
+  color: var(--unverified);
+}
+
+.related {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.related li {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.related-fact {
+  color: var(--muted);
+  font-size: 12px;
+}
+
 .camera {
   padding: 28px 28px 22px;
 }
@@ -755,6 +882,10 @@ footer {
     grid-template-columns: 1fr;
   }
 
+  .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .log article {
     grid-template-columns: 1fr;
     gap: 4px;
@@ -852,5 +983,9 @@ footer {
 
   .bar {
     height: 26px;
+  }
+
+  .catalog-grid {
+    grid-template-columns: 1fr;
   }
 }
