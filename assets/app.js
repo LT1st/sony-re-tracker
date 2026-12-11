@@ -1,4 +1,10 @@
 const STATUSES = ["available", "simulated", "unverified", "brick-risk"];
+const STATUS_ZH = {
+  available: "真机可用",
+  simulated: "仅仿真",
+  unverified: "未验证",
+  "brick-risk": "变砖风险",
+};
 
 const $ = (sel, root = document) => root.querySelector(sel);
 
@@ -16,32 +22,54 @@ function barPercents(counts) {
 function honestHeadline(counts) {
   const usable = counts.available;
   const total = STATUSES.reduce((n, k) => n + counts[k], 0);
-  const risk = counts["brick-risk"];
-  const sim = counts.simulated;
-  const unk = counts.unverified;
   return {
     usable,
     total,
     label: `${usable}/${total} 项为真机 available`,
-    detail: `simulated ${sim} · unverified ${unk} · brick-risk ${risk}`,
   };
 }
 
-function chip(status) {
-  return `<span class="chip"><span class="dot ${status}"></span>${status}</span>`;
+function formatStamp(iso, tzLabel) {
+  const m = String(iso).match(/^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/);
+  if (m) return `${m[1]} ${m[2]} ${tzLabel}`;
+  return `${iso}（${tzLabel}）`;
+}
+
+function oneLine(text) {
+  const s = String(text || "")
+    .replace(/\s+/g, " ")
+    .trim();
+  return s.split(/[。；]/)[0] || s;
+}
+
+function projectStatus(p) {
+  if (p.tier === "safety") return "brick-risk";
+  return p.status || "available";
 }
 
 function renderBar(counts) {
-  return `<div class="bar" role="img" aria-label="按状态分段的诚实进度">${barPercents(counts)
-    .map(({ k, pct }) => `<span class="${k}" style="width:${pct}%"></span>`)
-    .join("")}</div>`;
+  const segs = barPercents(counts)
+    .filter(({ n }) => n > 0)
+    .map(({ k, pct, n }) => {
+      const label = pct >= 20 ? `<em>${n} ${k}</em>` : "";
+      return `<span class="${k}" style="width:${pct}%" title="${k} ${n}">${label}</span>`;
+    })
+    .join("");
+  const keys = STATUSES.map(
+    (k) =>
+      `<span class="key ${k}"><i></i>${k} ${counts[k]} · ${STATUS_ZH[k]}</span>`
+  ).join("");
+  return `<div class="stack">
+    <div class="bar" role="img" aria-label="按状态分段的诚实进度">${segs}</div>
+    <div class="bar-key">${keys}</div>
+  </div>`;
 }
 
 function renderLegend(legend) {
   return legend
     .map(
       (item) =>
-        `<span class="chip" title="${item.hint}"><span class="dot ${item.id}"></span>${item.label}</span>`
+        `<span class="chip" title="${item.label}：${item.hint}"><span class="dot ${item.id}"></span><span class="lg-full">${item.label}</span><span class="lg-short">${item.id}</span></span>`
     )
     .join("");
 }
@@ -57,10 +85,9 @@ function renderCameras(data) {
           <p class="kicker">Overall</p>
           <h3>三款有证据的机身合计</h3>
         </div>
-        <div class="score"><b>${head.usable}</b> / ${head.total}<br>${head.label}</div>
+        <div class="score"><b>${head.usable} <span>/ ${head.total}</span></b>真机 available</div>
       </div>
       ${renderBar(overall)}
-      <p class="bar-caption">${head.detail}。绿色只代表真机 available，蓝色是仿真，灰是未验证，红是变砖风险。</p>
     </div>
   `;
 
@@ -68,15 +95,10 @@ function renderCameras(data) {
     .map((cam) => {
       const counts = countTracks(cam.tracks);
       const h = honestHeadline(counts);
-      const tracks = cam.tracks
+      const pills = cam.tracks
         .map(
-          (t) => `<li>
-            <div class="status-label ${t.status}">${t.status}</div>
-            <div>
-              <strong>${t.label}</strong>
-              <p class="note">${t.note}</p>
-            </div>
-          </li>`
+          (t) =>
+            `<li class="${t.status}" title="${t.note}">${t.label}</li>`
         )
         .join("");
       return `<article class="camera" id="${cam.id}">
@@ -85,12 +107,11 @@ function renderCameras(data) {
             <h3>${cam.name}</h3>
             <p class="spec">${cam.code} · ${cam.firmware} · ${cam.soc}<br>${cam.os}</p>
           </div>
-          <div class="score"><b>${h.usable}</b> / ${h.total}<br>真机 available</div>
+          <div class="score"><b>${h.usable} <span>/ ${h.total}</span></b>真机 available</div>
         </div>
         ${renderBar(counts)}
-        <p class="bar-caption">${h.detail}</p>
         <p class="summary">${cam.summary}</p>
-        <ul class="tracks">${tracks}</ul>
+        <ul class="track-pills">${pills}</ul>
       </article>`;
     })
     .join("");
@@ -99,42 +120,47 @@ function renderCameras(data) {
     <p class="aside">${data.otherBodiesNote}</p>`;
 }
 
-function projectCard(p, extraClass = "") {
-  const bodies = (p.bodies || [])
-    .map((b) => `<span class="chip">${b}</span>`)
-    .join("");
-  return `<article class="card ${extraClass}" data-body="${(p.bodies || []).join(" ")}">
+function implCard(p) {
+  const status = projectStatus(p);
+  const extra = p.tier === "safety" ? "safety" : "";
+  return `<article class="card ${extra}">
     <div class="card-top">
-      <h3><a href="${p.url}">${p.name}</a></h3>
-      <div class="date">${p.date}</div>
+      <span class="status-chip ${status}">${status}</span>
+      <span class="license">${p.license || ""}</span>
     </div>
-    <div class="license">${p.repo} · ${p.license}${p.stars != null ? " · ★" + p.stars : ""}</div>
-    <div class="badge-row">${chip(p.tier === "safety" ? "brick-risk" : "available")}${bodies}
-      <span class="chip">${p.verification}</span>
+    <h3><a href="${p.url}">${p.name}</a></h3>
+    <p class="fact">${oneLine(p.works)}</p>
+    <div class="card-foot">
+      <a class="gh" href="${p.url}">GitHub →</a>
+      <span class="license">${p.repo}</span>
     </div>
-    <p class="works"><strong>实际能做什么：</strong>${p.works}</p>
-    <p class="risk"><strong>风险 / 边界：</strong>${p.risk}</p>
   </article>`;
 }
 
 function renderProjects(data) {
-  const list = data.projects.map((p) => projectCard(p)).join("");
-  const safety = data.safety.map((p) => projectCard(p, "safety")).join("");
-  const tools = data.toolchain
+  const groups = data.cameras
+    .map((cam) => {
+      const items = data.projects.filter((p) => (p.bodies || []).includes(cam.id));
+      const safety = (data.safety || []).filter((p) =>
+        (p.bodies || []).includes(cam.id)
+      );
+      const cards = [...items, ...safety].map(implCard).join("");
+      const n = items.length + safety.length;
+      return `<div class="impl-group" id="impl-${cam.id}">
+        <h3>${cam.name} 实现 <span>${n} 项</span></h3>
+        <div class="cards">${cards}</div>
+      </div>`;
+    })
+    .join("");
+
+  const tools = (data.toolchain || [])
     .map(
-      (t) => `<p class="aside"><a href="${t.url}">${t.name}</a> · ${t.license} · ${t.date}<br>${t.note}</p>`
+      (t) =>
+        `<p class="aside"><a href="${t.url}">${t.name}</a> · ${t.license} · ${t.date}<br>${t.note}</p>`
     )
     .join("");
-  return `<div class="filters" role="toolbar" aria-label="按机身筛选">
-      <button type="button" data-filter="all" aria-pressed="true">全部好用项目</button>
-      <button type="button" data-filter="a7r2">α7R II</button>
-      <button type="button" data-filter="a7r3">α7R III</button>
-      <button type="button" data-filter="a7r3a">α7R IIIA</button>
-    </div>
-    <div class="cards" id="project-cards">${list}</div>
-    <h3 style="margin:28px 0 10px">救砖 / 安全（不是功能）</h3>
-    <div class="cards">${safety}</div>
-    ${tools}`;
+
+  return `${groups}${tools}`;
 }
 
 function renderNews(news) {
@@ -142,42 +168,61 @@ function renderNews(news) {
     .map(
       (n) => `<article>
         <time datetime="${n.date}">${n.date}</time>
+        <div class="status-chip ${n.status}">${n.status}</div>
+        <h3><a href="${n.url}">${n.title}</a></h3>
+        <p>${n.text}</p>
+      </article>`
+    )
+    .join("")}</div>`;
+}
+
+function renderChangelog(news) {
+  return `<div class="log">${news
+    .map(
+      (n) => `<article>
+        <time datetime="${n.date}">${n.date}</time>
+        <span class="status-chip ${n.status}">${n.status}</span>
         <div>
-          <div class="status-label ${n.status}">${n.status} · ${n.body}</div>
-          <h3><a href="${n.url}">${n.title}</a></h3>
-          <p>${n.text}</p>
+          <a class="title" href="${n.url}">${n.title}</a>
+          <div class="body-tag">${n.body}</div>
         </div>
       </article>`
     )
     .join("")}</div>`;
 }
 
-function bindFilters() {
-  const bar = $(".filters");
-  if (!bar) return;
-  bar.addEventListener("click", (ev) => {
-    const btn = ev.target.closest("button[data-filter]");
-    if (!btn) return;
-    const key = btn.dataset.filter;
-    bar.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-    document.querySelectorAll("#project-cards .card").forEach((card) => {
-      const bodies = card.getAttribute("data-body") || "";
-      card.hidden = key !== "all" && !bodies.split(" ").includes(key);
-    });
-  });
+function markActiveNav() {
+  const links = [...document.querySelectorAll("nav.toc a")];
+  const sections = links
+    .map((a) => document.querySelector(a.getAttribute("href")))
+    .filter(Boolean);
+  const io = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((e) => e.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!visible) return;
+      links.forEach((a) => {
+        a.toggleAttribute("aria-current", a.getAttribute("href") === `#${visible.target.id}`);
+      });
+    },
+    { rootMargin: "-20% 0px -60% 0px", threshold: [0.1, 0.25, 0.5] }
+  );
+  sections.forEach((el) => io.observe(el));
 }
 
 async function main() {
   const res = await fetch("data/tracker.json");
   if (!res.ok) throw new Error("无法读取 data/tracker.json");
   const data = await res.json();
-  $("#updated").textContent = `${data.updatedAt}（${data.timezoneLabel} / ${data.timezone}）`;
+  $("#updated").textContent = formatStamp(data.updatedAt, data.timezoneLabel);
   $("#disclaimer").textContent = data.disclaimer;
   $("#legend").innerHTML = renderLegend(data.legend);
   $("#cameras").innerHTML = renderCameras(data);
   $("#projects").innerHTML = renderProjects(data);
   $("#news-list").innerHTML = renderNews(data.news);
-  bindFilters();
+  $("#changelog-list").innerHTML = renderChangelog(data.news);
+  markActiveNav();
   document.body.dataset.ready = "1";
 }
 
